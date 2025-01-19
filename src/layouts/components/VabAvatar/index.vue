@@ -1,0 +1,99 @@
+<template>
+  <el-dropdown @command="handleCommand">
+    <span class="avatar-dropdown">
+      <!--<el-avatar class="user-avatar" :src="avatar"></el-avatar>-->
+      <img :src="defaultAvatar" alt="" class="user-avatar" />
+      <div class="user-name">
+        <span class="one-overflow">{{ username }}</span>
+        <i class="el-icon-arrow-down el-icon--right"></i>
+      </div>
+    </span>
+
+    <el-dropdown-menu slot="dropdown">
+      <el-dropdown-item command="personalCenter">{{ $t('lZFNiPUN_GweXqzAn_wtpxC') }}</el-dropdown-item>
+      <el-dropdown-item command="logout">{{ $t('logout') }}</el-dropdown-item>
+    </el-dropdown-menu>
+  </el-dropdown>
+</template>
+
+<script>
+  import { mapGetters } from 'vuex'
+  import { recordRoute } from '@/config'
+
+  export default {
+    name: 'VabAvatar',
+    data() {
+      return {
+        defaultAvatar: require('@/assets/defaul_avatar.png'),
+      }
+    },
+    computed: {
+      ...mapGetters({
+        avatar: 'user/avatar',
+        username: 'user/username',
+      }),
+    },
+    methods: {
+      handleCommand(command) {
+        switch (command) {
+          case 'logout':
+            this.logout()
+            break
+          case 'personalCenter':
+            return this.$functionNotOpenNotice()
+            this.personalCenter()
+            break
+          default:
+            break
+        }
+      },
+      personalCenter() {
+        this.$router.push('/personalCenter/personalCenter')
+      },
+      logout() {
+        this.$baseConfirm('您确定要退出' + this.$baseTitle + '吗?', null, async () => {
+          await this.$store.dispatch('user/logout')
+          if (recordRoute) {
+            // const fullPath = this.$route.fullPath
+            // this.$router.push(`/login?redirect=${fullPath}`)
+            this.$router.push('/login')
+          } else {
+            this.$router.push('/login')
+          }
+        })
+      },
+    },
+  }
+</script>
+<style lang="scss" scoped>
+  .avatar-dropdown {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    justify-items: center;
+    height: 50px;
+    padding: 0;
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+
+    .user-name {
+      position: relative;
+      margin-left: 5px;
+      cursor: pointer;
+      color: rgba(0, 0, 0, 0.9) !important;
+    }
+  }
+
+  @media (max-width: 1440px) {
+    .one-overflow {
+      display: inline-block;
+      width: 50px;
+    }
+  }
+</style>

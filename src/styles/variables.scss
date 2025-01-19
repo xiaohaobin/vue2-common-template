@@ -1,0 +1,228 @@
+/**
+ * @description 全局主题变量配置
+ */
+/* stylelint-disable */
+@charset "utf-8";
+// @import './system-color.scss';
+
+// ui 规范颜色
+// 主题中性色
+$Growatt-gray-1: #fafaf9;
+$Growatt-gray-2: #f3f4f2;
+$Growatt-gray-3: #edefea;
+$Growatt-gray-4: #e6e9e2;
+$Growatt-gray-5: #d9ded4;
+$Growatt-gray-6: #ced4c8;
+$Growatt-gray-7: #c2c8be;
+$Growatt-gray-8: #b7bcb4;
+$Growatt-gray-9: #a6aaa3;
+$Growatt-gray-10: #8f928d;
+$Growatt-gray-11: #777b75;
+$Growatt-gray-12: #494d47;
+$Growatt-gray-13: #31352f;
+$Growatt-gray-14: #252923;
+$Growatt-logo-color: #595757;
+
+/**
+背景色： Gray-1、Gray-2、Gray-3、Gray-4
+分割线： Gray-3、Gray-4、Gray-5、Gray-6
+外框线： Gray-4、Gray-5、Gray-6、Gray-7
+文字色： Gray-9、Gray-11、Gray-12、Gray-14
+*/
+// 中性色
+$Gray-1: #fafafa;
+$Gray-2: #f5f5f5;
+$Gray-3: #f0f0f0;
+$Gray-4: #ebebeb;
+$Gray-5: #e0e0e0;
+$Gray-6: #d6d6d6;
+$Gray-7: #cccccc;
+$Gray-8: #c2c2c2;
+$Gray-9: #b3b3b3;
+$Gray-10: #999999;
+$Gray-11: #7f7f7f;
+$Gray-12: #4d4d4d;
+$Gray-13: #333333;
+$Gray-14: #191919;
+
+//框架默认主题色
+$base-color-default: #50941c;
+// $base-color-default: #2009a7;
+
+/*主色调混合白色和黑色合成新颜色，颜色从深到浅*/
+$--color-white: #fff;
+$--color-black: #000;
+$--color-primary-light-1: mix($--color-white, $base-color-default, 10%);
+$--color-primary-light-2: mix($--color-white, $base-color-default, 20%);
+$--color-primary-light-3: mix($--color-white, $base-color-default, 30%);
+$--color-primary-light-4: mix($--color-white, $base-color-default, 40%);
+$--color-primary-light-5: mix($--color-white, $base-color-default, 50%);
+$--color-primary-light-6: mix($--color-white, $base-color-default, 60%);
+$--color-primary-light-7: mix($--color-white, $base-color-default, 70%);
+$--color-primary-light-8: mix($--color-white, $base-color-default, 80%);
+$--color-primary-light-9: mix($--color-white, $base-color-default, 90%);
+$--color-primary-light-9_7: #f9f9f9;
+
+// 链接颜色
+$base-color-link: #1890ff;
+
+// 页面模块颜色
+$base-page-module-color: #f4f6f8;
+$base-page-module-children-color: #fff;
+
+// 表格头部背景色
+$base-table-header-background-color: #edefea;
+// 表格边框颜色
+$base-table-border-color: #b7bcb4;
+// 表格字体颜色
+$base-table-cell-color: #000;
+
+//卡片背景色1
+$base-background-color-1: rgba(222, 230, 222, 0.3);
+//卡片背景色2
+$base-background-color-2: rgba(222, 228, 230, 0.3);
+//卡片背景色3
+$base-background-color-3: rgba(230, 228, 222, 0.3);
+
+$base-show-more-box-link-li-color: #f1f2ef;
+
+$base-device-details-left-module-height: 87vh;
+// 头部svg icon 颜色
+$base-header-svg-icon-color: #000;
+.base-header-svg-icon-color {
+  color: $base-header-svg-icon-color !important;
+}
+.iconpark-icon {
+  width: 16px;
+  height: 16px;
+  color: #000;
+  vertical-align: middle;
+}
+
+.base-background-color-1 {
+  background-color: $base-background-color-1;
+}
+.base-background-color-2 {
+  background-color: $base-background-color-2;
+}
+.base-background-color-3 {
+  background-color: $base-background-color-3;
+}
+
+.device-info-title {
+  font-size: 18px;
+  color: #6a835f;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.base-color-link-c {
+  color: $base-color-link;
+}
+
+.base-color-link-bg {
+  background-color: $base-color-link;
+}
+
+//默认层级
+$base-z-index: 999;
+//横向布局纵向布局时菜单背景色
+$base-menu-background: #e4e6ea;
+//菜单文字颜色
+// $base-menu-color: hsla(0, 0%, 100%, 0.95);
+$base-menu-color: rgba(0, 0, 0, 0.7);
+//菜单选中文字颜色
+// $base-menu-color-active: hsla(0, 0%, 100%, 0.95);
+$base-menu-color-active: rgba(0, 0, 0, 1);
+//菜单选中背景色
+// $base-menu-background-active: transparent;
+$base-menu-background-active: #f1f2ef;
+
+// 子集菜单背景色
+$base-sub-menu-background: #fff;
+// 子集菜单active背景色
+$base-sub-menu-background-active: #f1f2ef;
+
+// 树组件高亮选中某节点背景色
+$base-tree-curr-node-background-active: #eef1ec;
+
+//标题颜色
+$base-title-color: #fff;
+//字体大小配置
+$base-font-size-small: 12px;
+$base-font-size-default: 14px;
+$base-font-size-big: 16px;
+$base-font-size-bigger: 18px;
+$base-font-size-max: 22px;
+$base-font-color: #000;
+$base-color-blue: $base-color-default;
+$base-color-green: #50941c;
+$base-color-white: #fff;
+$base-color-black: #000;
+$base-color-yellow: #faad14;
+$base-color-orange: #ff6700;
+$base-color-red: #f53f3f;
+$base-color-primary: #1890ff;
+$base-color-gray: rgba(0, 0, 0, 0.65);
+$base-main-width: 1279px;
+$base-border-radius: 4px;
+$base-border-color: #dcdfe6;
+//输入框高度
+$base-input-height: 32px;
+//默认paddiing
+$base-padding: 20px;
+//默认阴影
+$base-box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+//横向布局时top-bar、logo、一级菜单的高度
+$base-top-bar-height: 56px;
+//纵向布局时logo的高度
+$base-logo-height: 75px;
+//顶部nav-bar的高度
+$base-nav-bar-height: 60px;
+//顶部多标签页tabs-bar的高度
+$base-tabs-bar-height: 55px;
+//顶部多标签页tabs-bar中每一个item的高度
+$base-tag-item-height: 34px;
+//菜单li标签的高度
+$base-menu-item-height: 50px;
+//app-main的高度
+// $base-app-main-height: calc(100vh - #{$base-nav-bar-height} - #{$base-tabs-bar-height} - #{$base-padding} - #{$base-padding} - 55px - 55px);
+// $base-app-main-height: calc(100vh - #{$base-nav-bar-height} - #{$base-tabs-bar-height} - #{$base-padding} - #{$base-padding} - 55px);
+$base-app-main-height: calc(100vh - #{$base-nav-bar-height} - #{$base-tabs-bar-height} - #{$base-padding} - #{$base-padding} - 530px);
+//纵向布局时左侧导航未折叠时的宽度
+$base-left-menu-width: 256px;
+//纵向布局时左侧导航未折叠时右侧内容的宽度
+$base-right-content-width: calc(100% - #{$base-left-menu-width});
+//纵向布局时左侧导航已折叠时的宽度
+$base-left-menu-width-min: 56px;
+//纵向布局时左侧导航已折叠时右侧内容的宽度
+$base-right-content-width-min: calc(100% - #{$base-left-menu-width-min});
+//默认动画
+$base-transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1), border 0s, background 0s, color 0s, font-size 0s;
+//默认动画长
+$base-transition-time: 0.3s;
+
+/*背景色渐变sss*/
+@mixin gradient-bg($color1: #66b7f9, $color2: #1c82d4) {
+  /* Firefox 3.6+ */
+  background: -moz-linear-gradient(to bottom, $color1, $color2);
+  /* Safari 4-5, Chrome 1-9 */
+  background: -webkit-gradient(linear, to bottom, from($color1), to($color2));
+  /* Safari 5.1+, Chrome 10+ */
+  background: -webkit-linear-gradient(to bottom, $color1, $color2);
+  /* Opera 11.10+ */
+  background: -o-linear-gradient(to bottom, $color1, $color2);
+  /* default */
+  background: linear-gradient(to bottom, $color1, $color2);
+  background-color: $color2;
+}
+
+:export {
+  //菜单文字颜色变量导出
+  menu-color: $base-menu-color;
+  //菜单选中文字颜色变量导出
+  menu-color-active: $base-menu-color-active;
+  //菜单背景色变量导出
+  menu-background: $base-menu-background;
+  // menu-background: #fff;
+}

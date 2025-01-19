@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="width=device-width,initial-scale=1.0" name="viewport" />
+    <link href="<%= BASE_URL %>favicon.ico" rel="icon" />
+    <title>Shine server</title>
+   
+    <meta
+      content="<%= VUE_APP_TITLE %>，作者：<%= VUE_APP_AUTHOR %> , env：<%= VUE_APP_ENV_NAME %> , time：<%= VUE_APP_UPDATE_TIME %>"  name="description" />
+    
+
+    <link href="<%= BASE_URL %>static/css/loading.css" rel="stylesheet" />
+    <!-- <link href="<%= BASE_URL %>static/font/iconfont.css" rel="stylesheet" /> -->
+    <script src="<%= BASE_URL %>static/iconpark/index.js"></script>
+  </head>
+  <body>
+    <noscript>
+      非常抱歉鉴于安全考量,您无法查看<%= VUE_APP_TITLE %>
+      源代码，该系统基于vue-admin-xhb 框架开发
+    </noscript>
+    <div id="app">
+      <div class="first-loading-wrp">
+        <div class="loading-wrp">
+          <span class="dot dot-spin">
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </span>
+        </div>
+        <h1><%= VUE_APP_TITLE %></h1>
+      </div>
+    </div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>

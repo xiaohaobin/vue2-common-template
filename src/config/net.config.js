@@ -1,0 +1,38 @@
+/**
+ * @description 导出默认网路配置
+ **/
+
+const network = {
+  /**
+   * 默认的接口地址 如果是开发环境和生产环境走xhb-mock-server，当然你也可以选择自己配置成需要的接口地址
+   * 'xhb-mock-server' :mock服务器 接口模拟
+   * '/czm':陈子鸣服务器
+   * '/zd':张迪服务器
+   * '/server_140':140服务器
+   * '/server_':server全球服务器
+   * '/intelligent-zd':张迪智能服务器
+   * */
+  // baseURL: process.env.NODE_ENV === 'development' ? 'xhb-mock-server' : 'xhb-mock-server',
+  baseURL: process.env.VUE_APP_BASE_URL,
+  // baseURL: process.env.NODE_ENV === 'development' ? '/zd' : '/server-uat',
+  // 配后端数据的接收方式application/json;charset=UTF-8或者application/x-www-form-urlencoded;charset=UTF-8
+  // contentType: 'application/json;charset=UTF-8',
+  contentType: 'application/x-www-form-urlencoded;charset=UTF-8',
+  //消息框消失时间
+  messageDuration: 3000,
+  //最长请求时间
+  requestTimeout: 15000,
+  //操作正常code，支持String、Array、int多种类型，后端返回字段code为200 或者 0
+  successCode: [200, 0],
+  //登录失效code
+  invalidCode: 402,
+  //无权限code
+  noPermissionCode: 401,
+  //CDN地址
+  // cdn: 'https://test-cdn.growatt.com/',
+  cdn: process.env.VUE_APP_CDN_URL,
+  //cdn baseUrl
+  cdnBaseUrl: process.env.VUE_APP_CDN_BASE_URL,
+}
+module.exports = network
+
