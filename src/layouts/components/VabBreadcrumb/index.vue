@@ -23,7 +23,7 @@
       getBreadcrumb() {
         // return this.$route.matched.filter((item) => item.name && item.meta.title)
         return this.$route.matched.filter((item) => {
-          if(item.name) return (item.meta.titleLangKey ? $t(item.meta.titleLangKey)  : item.meta.title)
+          if(item.name) return (item.meta.titleLangKey ? this.$t(item.meta.titleLangKey)  : item.meta.title)
         })
       },
     },

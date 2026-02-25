@@ -1,14 +1,14 @@
 module.exports = {
-  webpackBarName: 'shine-server',
+  webpackBarName: 'vue2-xhb-template',
   // webpackBanner:
   //   ' build: vue-admin-xhb \n vue-admin-beautiful.com \n https://gitee.com/chu1204505056/vue-admin-xhb \n time: ',
   webpackBanner:
-  ' build: shine-server  \n time: ',
+  ' build: vue2-xhb-template  \n time: ',
   donationConsole() {
     const chalk = require('chalk')
     console.log(
       chalk.green(
-        `> 欢迎使用xiaohaobin 搭建的 shine-server，请等待几分钟自动化部署检验项目...`
+        `> 欢迎使用xiaohaobin 搭建的 vue2-xhb-template，请等待几分钟自动化部署检验项目...`
       )
     )
     // console.log(

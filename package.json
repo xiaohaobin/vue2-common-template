@@ -1,11 +1,11 @@
 {
-  "name": "shine-server",
-  "version": "4.0.4",
+  "name": "vue2-xhb-template",
+  "version": "1.0.4",
   "author": "xiaohaobin",
   "participants": [],
   "scripts": {
     "serve": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
-    "build": "node fetchLanguagePacks.js && set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build",
+    "build": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build",
     "serve:dev": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve --mode dev",
     "build:dev": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build --mode dev",
     "serve:test": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve --mode test",
@@ -51,6 +51,7 @@
     "mapv": "^2.0.62",
     "mockjs": "^1.1.0",
     "nprogress": "^0.2.0",
+    "or": "^0.2.0",
     "qs": "^6.11.2",
     "screenfull": "^5.2.0",
     "sortablejs": "^1.15.2",

@@ -24,24 +24,24 @@
                 <el-radio-button label="glory">荣耀典藏</el-radio-button>
               </el-radio-group>
             </el-form-item>
-            <!-- <el-form-item label="布局">
+            <el-form-item label="布局">
               <el-radio-group v-model="theme.layout">
                 <el-radio-button label="vertical">纵向布局</el-radio-button>
                 <el-radio-button label="horizontal">横向布局</el-radio-button>
               </el-radio-group>
-            </el-form-item> -->
+            </el-form-item>
             <el-form-item label="头部">
               <el-radio-group v-model="theme.header">
                 <el-radio-button label="fixed">固定头部</el-radio-button>
                 <el-radio-button label="noFixed">不固定头部</el-radio-button>
               </el-radio-group>             
             </el-form-item>
-            <!-- <el-form-item label="多标签">
+            <el-form-item label="多标签">
               <el-radio-group v-model="theme.tabsBar">
                 <el-radio-button label="true">开启</el-radio-button>
                 <el-radio-button label="false">不开启</el-radio-button>
               </el-radio-group>
-            </el-form-item> -->
+            </el-form-item>
           </el-form>
         </div>
       </el-scrollbar>

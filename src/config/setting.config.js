@@ -14,7 +14,7 @@ const setting = {
   // 进行编译的依赖
   transpileDependencies: [],
   //标题 （包括初次加载雪花屏的标题 页面的标题 浏览器的标题）
-  title: 'shine-server',
+  title: 'vue2-xhb-template',
   envName: process.env.VUE_APP_ENV_NAME,
   //简写
   abbreviation: 'vab',

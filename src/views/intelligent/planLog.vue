@@ -1,6 +1,6 @@
 <template>
   <div>
-    <el-breadcrumb separator-class="el-icon-arrow-right" class="mb-15">
+    <el-breadcrumb class="mb-15" separator-class="el-icon-arrow-right">
       <el-breadcrumb-item :to="{ path: '/intelligentManagement/intelligentIndex' }">智能</el-breadcrumb-item>
       <el-breadcrumb-item>日志</el-breadcrumb-item>
       <!-- <el-breadcrumb-item v-if="pageType && pageType != ''">{{ pageType }}</el-breadcrumb-item> -->
@@ -8,14 +8,14 @@
     </el-breadcrumb>
 
     <el-table
+						:cell-style="tableStyleConfig['cell-style']"
 						:data="list"
-						stripe
-						:header-cell-style="tableStyleConfig['header-cell-style']"
-            :cell-style="tableStyleConfig['cell-style']"
 						:empty-text="$t('no_data')"
-						@selection-change="selectionChangeEvent"
+            :header-cell-style="tableStyleConfig['header-cell-style']"
+						stripe
+						style="width: 100%"
 						@select="selectEvent"						
-						style="width: 100%">
+						@selection-change="selectionChangeEvent">
 
                 <!-- <el-table-column
                       type="selection"
@@ -24,9 +24,8 @@
 
                   <el-table-column
                     :label="$t('number_n_ser')"
-                    width="85"
-                    type="index">
-                  </el-table-column>                 
+                    type="index"
+                    width="85"/>                 
 
                   <el-table-column
                     :label="$t('device_serial_number')"
@@ -38,25 +37,22 @@
                   </el-table-column>	
 
                   <el-table-column
-                    prop="alias"
                     :label="$t('xwQKwTXh_KcDTSpdj_QkRDE')"
+                    prop="alias"
                     width="180px"
-                    >								                  
-                  </el-table-column>
+                    />
 
                   <el-table-column
-                    prop="plantName"
                     :label="$t('JDFSYiyQ_osCvHkyZ_ldflw')"
+                    prop="plantName"
                     width="180px"
-                    >								                  
-                  </el-table-column>
+                    />
 
                   <el-table-column
+                    :label="$t('IpCgHtfQ_rFyuEbWw_yrcri')"
                     prop="date"
-                    :label="$('IpCgHtfQ_rFyuEbWw_yrcri')"
                     width="180px"
-                    >								                  
-                  </el-table-column>
+                    />
 
                   <el-table-column
                     label="任务动作"
@@ -76,14 +72,14 @@
                   </el-table-column>
 
                   <el-table-column
-                    width='180'
                     align="right"
                     header-align="right"
-                    :label="$t('DceubwKA_cRdfQWvr_OqrGS')">
+                    :label="$t('DceubwKA_cRdfQWvr_OqrGS')"
+                    width='180'>
                       <template slot-scope="scope">    
                         <div class="flex-flex-end">
-                          <el-link  @click="editHandleClick(scope.$index, scope.row)"  class="ml-5 mr-5" :title="$t('edit')" :underline="false">
-                            <svg class="iconpark-icon"><use href="#bianji"></use></svg>
+                          <el-link  class="ml-5 mr-5"  :title="$t('edit')" :underline="false" @click="editHandleClick(scope.$index, scope.row)">
+                            <svg class="iconpark-icon"><use href="#bianji"/></svg>
                           </el-link>
                          
                         </div>                   
@@ -92,21 +88,22 @@
                   </el-table-column>
 
                 </el-table>              
-    <diy-page :total="total" @handleSizeChange="handleSizeChangeFn" @handleCurrentChange="handleCurrentChangeFn" ref="diyPageDOM" ></diy-page>
+    <diy-page ref="diyPageDOM" :total="total" @handleCurrentChange="handleCurrentChangeFn" @handleSizeChange="handleSizeChangeFn" />
  
     <!-- 创建计划弹层sss -->
-    <el-dialog :title="'' " :visible.sync="dialogFormVisible"
-                    ref="dialogFormDOM"
-                    :modal="true"
-                     width="50%"
-                    :append-to-body="true"
-                    :modal-append-to-body="true"
-                    @closed="closedDialog"
-                    @open="openDialog"
+    <el-dialog
+ref="dialogFormDOM" :append-to-body="true"
+                    :close-on-click-modal="false"
                     :destroy-on-close="isCreatedFinished"
-                    :close-on-click-modal="false">
+                     :modal="true"
+                    :modal-append-to-body="true"
+                    :title="'' "
+                    :visible.sync="dialogFormVisible"
+                    width="50%"
+                    @closed="closedDialog"
+                    @open="openDialog">
                     <div slot="title" class="fs-18 text-c mt-15"><b>修改调度计划</b></div>
-                    <step-index @finished="createdFinished" ref="stepIndexDOM" :key="stepIndexDOMKey"></step-index>
+                    <step-index :key="stepIndexDOMKey" ref="stepIndexDOM" @finished="createdFinished"/>
      
     </el-dialog>
     <!-- 创建计划弹层eee -->
@@ -121,6 +118,18 @@
   } = require('@/config')
 
   export default {
+    components:{diyPage,stepIndex},
+    beforeRouteLeave(to, from, next){
+      next();
+      //   TODO
+    },
+    // provide(){//提供给子组件的参数
+    //     return {
+    //         superParams:this
+    //     }
+    // },
+    // inject: ['superParams'],//父组件提供参数
+    props:{},
     // name:"",
     data(){
       return{
@@ -146,15 +155,7 @@
         stepIndexDOMKey:+ new Date(),
         isCreatedFinished:false,
       }
-    },
-    components:{diyPage,stepIndex},
-    // provide(){//提供给子组件的参数
-    //     return {
-    //         superParams:this
-    //     }
-    // },
-    // inject: ['superParams'],//父组件提供参数
-    props:{}, 
+    }, 
     // computed:{},   
     watch:{},
     created(){
@@ -162,6 +163,7 @@
       this.$router.go(-1)
     },
     mounted(){},
+    destroyed(){},
     methods:{
       getTxtByTaskAndActionList(taskAndAction){
         let code = taskAndAction[0];
@@ -236,11 +238,6 @@
         this.isCreatedFinished = false
       },
      
-    },
-    destroyed(){},
-    beforeRouteLeave(to, from, next){
-      next();
-      //   TODO
     },
  }
 </script>

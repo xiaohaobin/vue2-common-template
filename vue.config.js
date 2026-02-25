@@ -30,7 +30,7 @@ const dayjs = require('dayjs')
 const date = dayjs().format('YYYY_M_D')
 const time = dayjs().format('YYYY-M-D HH:mm:ss')
 process.env.VUE_APP_ENV_NAME = envName || '环境未知'
-process.env.VUE_APP_TITLE = title || 'shine-server'
+process.env.VUE_APP_TITLE = title || 'vue2-xhb-template'
 process.env.VUE_APP_AUTHOR = author || 'xiaohaobin'
 process.env.VUE_APP_UPDATE_TIME = time
 process.env.VUE_APP_VERSION = version
@@ -49,7 +49,7 @@ const defaultDevServerAfter = function(app, server, compiler) {
  * npm run build => .env.production
 */
 const mockServer = () => {
-  console.log("环境："+ process.env.NODE_ENV)
+  console.log(`环境：${ process.env.NODE_ENV}`)
   // const development_env_list = ['development','test','dev'];  
   // if (development_env_list.includes(process.env.NODE_ENV)) return require('./mock')
   // else return defaultDevServerAfter

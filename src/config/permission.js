@@ -40,7 +40,7 @@ router.beforeResolve(async (to, from, next) => {
             permissions = await store.dispatch('user/getUserInfo')
 
             //读取电站列表存
-            plantList = store.dispatch('common/getPlantBasicList')
+            // plantList = store.dispatch('common/getPlantBasicList')
           }
 
 
